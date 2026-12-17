@@ -67,3 +67,25 @@ test('registry reports readiness only after all asynchronous registrations settl
   assert.equal((await registration.ready).available, true);
   registration.cleanup();
 });
+
+test('a second mount registers one clean set of tools after first mount cleanup', async () => {
+  const active = new Set();
+  const context = {
+    async registerTool(tool, { signal }) {
+      if (active.has(tool.name)) throw new Error('duplicate tool');
+      active.add(tool.name);
+      signal.addEventListener('abort', () => active.delete(tool.name), { once: true });
+    },
+  };
+  const options = { documentObject: { modelContext: context }, navigatorObject: {}, stageDraft() {} };
+  const first = registerWebMcpTools(options);
+  assert.equal((await first.ready).available, true);
+  assert.equal(active.size, 3);
+  first.cleanup();
+  assert.equal(active.size, 0);
+  const second = registerWebMcpTools(options);
+  assert.equal((await second.ready).available, true);
+  assert.deepEqual([...active], ['queryEvidenceTelemetry', 'compareBanTimeline', 'draftCommunityAppeal']);
+  second.cleanup();
+  assert.equal(active.size, 0);
+});
