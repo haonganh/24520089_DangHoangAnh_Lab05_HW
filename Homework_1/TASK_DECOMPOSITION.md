@@ -93,7 +93,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
 
 ### Phase 5 — Filtering and zero-effect pagination
 
-- [ ] 14. **`feat(evidence): add player-tag and tournament-stage filters`**
+- [x] 14. **`feat(evidence): add player-tag and tournament-stage filters`**
     - Filter evidence by Himass/TanVuu player tags and tournament stages.
     - Cancel or ignore stale requests with `AbortController` when evidence loading is asynchronous.
     - Acceptance: changing a filter never displays stale results from a previous request.
