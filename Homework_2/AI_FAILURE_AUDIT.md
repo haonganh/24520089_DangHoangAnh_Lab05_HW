@@ -43,3 +43,24 @@ Do not deploy this route until those middleware functions and their authorizatio
 ```
 
 - **Verification:** `tests/ui.test.js` checks that 0.4 does not play and 0.75 attempts playback, handles rejected promises, and disconnects on unmount. This is a simulated DOM test, not a full browser playback audit.
+
+## 4. WebMCP registration was treated as synchronous
+
+- **Failure prompt / context:** The user asked for the slide 31 WebMCP registry and lifecycle contract. The initial registry called `registerTool()` and immediately reported all three tools as available.
+- **Root cause:** The current WebMCP API returns a Promise from `registerTool()`. A rejected registration was not caught by the synchronous `try/catch`; the UI could report success before any registration completed. An unmount during an in-flight legacy registration could also leave a tool registered after cleanup.
+- **Corrected diff:** The registry now awaits each registration, reports availability only after all three succeed, and checks for cancellation after every pending call. The React effect waits for the result and ignores it after unmount.
+
+```diff
+- context.registerTool(tool, options);
+- registered.push(tool.name);
+- return { available: true, cleanup };
++ await context.registerTool(tool, options);
++ if (controller.signal.aborted) {
++   if (useLegacy) context.unregisterTool(tool.name);
++   return { available: false, reason: 'WebMCP registration canceled.' };
++ }
++ registered.push(tool.name);
++ return { ready, cleanup };
+```
+
+The diff summarizes both API paths; see `src/agent/webmcpRegistry.js` for the precise modern and legacy branches. Tests cover asynchronous rejection and cancellation during legacy registration. A live browser WebMCP check is still pending.

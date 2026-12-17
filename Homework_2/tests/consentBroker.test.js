@@ -27,6 +27,7 @@ test('modern registry shows application consent and stages only after user appro
   let visible;
   const broker = createConsentBroker(value => { visible = value; });
   const registration = registerWebMcpTools({ documentObject: { modelContext: { registerTool(tool) { registered.push(tool); } } }, navigatorObject: {}, stageDraft: draft => staged.push(draft), requestUserConsent: broker.request });
+  assert.equal((await registration.ready).available, true);
   const tool = registered.find(item => item.name === 'draftCommunityAppeal');
   const input = { reelId: '665000000000000000000101', verifiedData: { summary: '<script>untrusted</script>' } };
   const denied = tool.execute(input, {});

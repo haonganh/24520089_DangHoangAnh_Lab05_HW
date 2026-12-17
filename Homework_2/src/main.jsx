@@ -18,8 +18,9 @@ function App() {
     const broker = createConsentBroker(setConsentRequest);
     consentBroker.current = broker;
     const registration = registerWebMcpTools({ stageDraft: value => setDraft(value), requestUserConsent: broker.request });
-    setAgentStatus(registration.available ? `WebMCP registered (${registration.api} API). Drafting requires explicit approval.` : registration.reason);
-    return () => { registration.cleanup(); broker.dispose(); consentBroker.current = null; };
+    let active = true;
+    registration.ready.then(result => { if (active) setAgentStatus(result.available ? `WebMCP registered (${result.api} API). Drafting requires explicit approval.` : result.reason); });
+    return () => { active = false; registration.cleanup(); broker.dispose(); consentBroker.current = null; };
   }, []);
   useEffect(() => {
     const controller = new AbortController();

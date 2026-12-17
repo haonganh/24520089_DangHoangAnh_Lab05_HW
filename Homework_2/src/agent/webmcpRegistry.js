@@ -5,9 +5,9 @@ export function registerWebMcpTools({ documentObject = globalThis.document, navi
   const modern = documentObject?.modelContext;
   const legacy = navigatorObject?.modelContext;
   const context = modern?.registerTool ? modern : legacy;
-  if (!context?.registerTool) return { available: false, reason: 'WebMCP is unavailable in this browser.', cleanup() {} };
+  if (!context?.registerTool) return { ready: Promise.resolve({ available: false, reason: 'WebMCP is unavailable in this browser.' }), cleanup() {} };
   const useModern = context === modern;
-  if (!useModern && typeof context.unregisterTool !== 'function') return { available: false, reason: 'Legacy WebMCP cleanup is unavailable.', cleanup() {} };
+  if (!useModern && typeof context.unregisterTool !== 'function') return { ready: Promise.resolve({ available: false, reason: 'Legacy WebMCP cleanup is unavailable.' }), cleanup() {} };
   const controller = new AbortController();
   const registered = [];
   const appealTool = createAppealTool(stageDraft);
@@ -25,15 +25,23 @@ export function registerWebMcpTools({ documentObject = globalThis.document, navi
     controller.abort();
     if (!useModern) while (registered.length) context.unregisterTool(registered.pop());
   }
-  try {
-    for (const tool of tools) {
-      if (useModern) context.registerTool(tool, { signal: controller.signal });
-      else context.registerTool(tool);
-      registered.push(tool.name);
+  const ready = (async () => {
+    try {
+      for (const tool of tools) {
+        if (controller.signal.aborted) return { available: false, reason: 'WebMCP registration canceled.' };
+        if (useModern) await context.registerTool(tool, { signal: controller.signal });
+        else await context.registerTool(tool);
+        if (controller.signal.aborted) {
+          if (!useModern) context.unregisterTool(tool.name);
+          return { available: false, reason: 'WebMCP registration canceled.' };
+        }
+        registered.push(tool.name);
+      }
+      return { available: true, api: useModern ? 'document' : 'navigator' };
+    } catch {
+      cleanup();
+      return { available: false, reason: 'WebMCP registration failed.' };
     }
-  } catch (error) {
-    cleanup();
-    return { available: false, reason: 'WebMCP registration failed.', cleanup() {} };
-  }
-  return { available: true, api: useModern ? 'document' : 'navigator', cleanup };
+  })();
+  return { ready, cleanup };
 }
