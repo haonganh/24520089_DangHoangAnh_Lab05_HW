@@ -2,6 +2,8 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { useEffect, useState } from 'react';
 import { ReelsFeed } from './components/ReelsFeed.jsx';
+import { ChatPanel } from './components/ChatPanel.jsx';
+import './styles/App.css';
 
 function App() {
   const [state, setState] = useState({ loading: true, reels: [], error: '' });
@@ -14,7 +16,7 @@ function App() {
       .catch(error => { if (!controller.signal.aborted) setState({ loading: false, reels: [], error: error.message }); });
     return () => controller.abort();
   }, []);
-  return <main><h1>Evidence &amp; Chat Copilot</h1><p>Demo media and synthetic telemetry — not actual case evidence.</p>{state.loading ? <p role="status">Loading reels…</p> : state.error ? <p role="alert">{state.error}</p> : <ReelsFeed reels={state.reels} />}</main>;
+  return <main><h1>Evidence &amp; Chat Copilot</h1><p>Demo media and synthetic telemetry — not actual case evidence.</p><div className="columns"><section aria-labelledby="reels-heading"><h2 id="reels-heading">Evidence reels</h2>{state.loading ? <p role="status">Loading reels…</p> : state.error ? <p role="alert">{state.error}</p> : <ReelsFeed reels={state.reels} />}</section><ChatPanel /></div></main>;
 }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);

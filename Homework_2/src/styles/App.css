@@ -1,0 +1,13 @@
+:root { font-family: system-ui, sans-serif; color: #eff4ff; background: #0b101b; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 90rem; margin: auto; padding: 1rem clamp(1rem, 4vw, 3rem); }
+.columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr); gap: 1rem; align-items: start; }
+.chat-panel { padding: 1rem; border: 1px solid #41526c; border-radius: .5rem; background: #172235; }
+.messages { min-height: 8rem; max-height: 16rem; overflow: auto; overflow-wrap: anywhere; }
+label { display: block; margin: .5rem 0; }
+textarea { width: 100%; min-height: 6rem; padding: .6rem; font: inherit; }
+button { padding: .65rem 1rem; font: inherit; border: 1px solid #63d8ff; border-radius: .35rem; color: #fff; background: #18354d; cursor: pointer; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #63d8ff; outline-offset: 3px; }
+@media (max-width: 800px) { .columns { grid-template-columns: 1fr; } }
