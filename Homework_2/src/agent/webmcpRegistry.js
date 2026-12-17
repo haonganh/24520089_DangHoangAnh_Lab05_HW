@@ -1,7 +1,7 @@
 import { createReadTools } from './readTools.js';
 import { createAppealTool } from './appealTool.js';
 
-export function registerWebMcpTools({ documentObject = globalThis.document, navigatorObject = globalThis.navigator, stageDraft, fetcher = fetch }) {
+export function registerWebMcpTools({ documentObject = globalThis.document, navigatorObject = globalThis.navigator, stageDraft, requestUserConsent, fetcher = fetch }) {
   const modern = documentObject?.modelContext;
   const legacy = navigatorObject?.modelContext;
   const context = modern?.registerTool ? modern : legacy;
@@ -10,7 +10,17 @@ export function registerWebMcpTools({ documentObject = globalThis.document, navi
   if (!useModern && typeof context.unregisterTool !== 'function') return { available: false, reason: 'Legacy WebMCP cleanup is unavailable.', cleanup() {} };
   const controller = new AbortController();
   const registered = [];
-  const tools = [...createReadTools(fetcher), createAppealTool(stageDraft)];
+  const appealTool = createAppealTool(stageDraft);
+  if (useModern && typeof requestUserConsent === 'function') {
+    const execute = appealTool.execute;
+    appealTool.execute = (input, client = {}) => execute(input, {
+      signal: client.signal,
+      requestUserInteraction: typeof client.requestUserInteraction === 'function'
+        ? client.requestUserInteraction.bind(client)
+        : request => requestUserConsent(request, client.signal),
+    });
+  }
+  const tools = [...createReadTools(fetcher), appealTool];
   function cleanup() {
     controller.abort();
     if (!useModern) while (registered.length) context.unregisterTool(registered.pop());

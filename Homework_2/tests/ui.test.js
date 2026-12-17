@@ -55,3 +55,18 @@ test('chat has bounded labeled input and selected controls pass automated axe ch
     assert.equal(result.violations.length, 0, result.violations.map(item => item.id).join(', '));
   });
 });
+
+test('consent dialog displays untrusted text and defaults focus to decline', async () => {
+  await withUi(async ({ dom, vite, root }) => {
+    dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+    dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; };
+    const { ConsentDialog } = await vite.ssrLoadModule('/src/components/ConsentDialog.jsx');
+    let decision;
+    await act(async () => root.render(React.createElement(ConsentDialog, { request: { reason: '<script>untrusted</script>' }, onDecision: value => { decision = value; } })));
+    assert.equal(document.querySelector('pre').textContent, '<script>untrusted</script>');
+    assert.equal(document.querySelector('pre script'), null);
+    assert.equal(document.activeElement.textContent, 'Decline');
+    await act(async () => document.querySelector('button').click());
+    assert.equal(decision, false);
+  });
+});

@@ -4,7 +4,7 @@
 
 - **Failure prompt / context:** The user requested implementation matching slide 31, which shows `navigator.modelContext`, `unregisterTool()` and `client.requestUserInteraction(...)`.
 - **Root cause:** WebMCP is evolving. Current Chrome documentation uses `document.modelContext` and an abort signal for cleanup; the current registration callback may not supply the slide's consent method. Assuming these interfaces are identical would either break registration or bypass the required consent gate.
-- **Current correction:** `src/agent/webmcpRegistry.js` feature-detects modern and legacy APIs and uses their respective cleanup mechanisms; `appealTool.js` fails closed if the required consent method or explicit approval is absent. Read-only functions remain available when registration succeeds. See [Chrome's API updates](https://developer.chrome.com/docs/ai/webmcp/updates).
+- **Current correction:** `src/agent/webmcpRegistry.js` feature-detects modern and legacy APIs and uses their respective cleanup mechanisms. For the modern API it supplies an application-owned consent-dialog adapter when the native interaction is missing; the tool fails closed on denial, cancellation, or unavailable approval. Read-only functions remain available when registration succeeds. See [Chrome's API updates](https://developer.chrome.com/docs/ai/webmcp/updates).
 - **Corrected diff (conceptual):**
 
 ```diff

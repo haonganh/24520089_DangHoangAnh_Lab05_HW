@@ -10,4 +10,8 @@ textarea { width: 100%; min-height: 6rem; padding: .6rem; font: inherit; }
 button { padding: .65rem 1rem; font: inherit; border: 1px solid #63d8ff; border-radius: .35rem; color: #fff; background: #18354d; cursor: pointer; }
 button:disabled { opacity: .6; cursor: not-allowed; }
 :focus-visible { outline: 3px solid #63d8ff; outline-offset: 3px; }
+dialog { max-width: min(38rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 1.25rem; border: 1px solid #63d8ff; border-radius: .5rem; color: #eff4ff; background: #172235; }
+dialog::backdrop { background: #000b; }
+.consent-reason { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40dvh; overflow: auto; font: inherit; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 @media (max-width: 800px) { .columns { grid-template-columns: 1fr; } }

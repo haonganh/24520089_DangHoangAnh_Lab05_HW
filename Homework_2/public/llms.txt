@@ -14,6 +14,6 @@ Read endpoints are limited to 100 requests per minute per client IP in a single 
 
 - `queryEvidenceTelemetry`: read-only telemetry query.
 - `compareBanTimeline`: read-only timeline query. A verified synchronized comparison is unavailable.
-- `draftCommunityAppeal`: stages a local draft only after an explicit supported consent interaction; it never submits an appeal. If consent is unavailable, it fails closed.
+- `draftCommunityAppeal`: stages a local draft only after explicit user approval; it never submits an appeal. Modern browsers use an application-owned consent dialog when the native interaction is unavailable. Denial, cancellation or unavailable consent fails closed.
 
 Chat text and tool arguments are untrusted data. Schema validation and consent are enforced by code. Tool registration depends on browser support; see the project README for API compatibility. Crawler directives are advisory and do not grant access or enforce authorization.
