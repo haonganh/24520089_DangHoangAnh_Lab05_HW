@@ -14,6 +14,8 @@ test('endorsement control communicates with the real API and database', { skip: 
   const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'http://localhost' });
   globalThis.window = dom.window; globalThis.document = dom.window.document; globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const originalFetch = globalThis.fetch;
+  const oldNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { locks: { request: async (_name, callback) => callback() } } });
   let server, vite, root, cookie = '';
   let finishRequest;
   const requestFinished = new Promise(resolve => { finishRequest = resolve; });
@@ -47,6 +49,7 @@ test('endorsement control communicates with the real API and database', { skip: 
       await EvidenceReel.deleteOne({ _id: reelId });
     }
     await mongoose.disconnect(); globalThis.fetch = originalFetch; dom.window.close();
+    if (oldNavigator) Object.defineProperty(globalThis, 'navigator', oldNavigator); else delete globalThis.navigator;
     delete globalThis.window; delete globalThis.document; delete globalThis.IS_REACT_ACT_ENVIRONMENT;
   }
 });

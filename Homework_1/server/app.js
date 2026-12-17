@@ -13,7 +13,7 @@ function voterToken(req) {
   return /^[a-f0-9]{64}$/.test(token || '') ? token : null;
 }
 
-// Initialize identity before enabling the endorsement button, avoiding first-request races.
+// Clients coordinate first-time identity initialization across tabs before calling this endpoint.
 app.post('/api/v2/identity', (req, res) => {
   if (!voterToken(req)) {
     res.cookie('voter_id', randomBytes(32).toString('hex'), {

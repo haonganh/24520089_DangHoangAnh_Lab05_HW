@@ -37,7 +37,7 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .telemetry-hud dl div { display: flex; justify-content: space-between; gap: 1rem; }
 .telemetry-hud dd { margin: 0; }
 .telemetry-marquee { overflow: hidden; white-space: nowrap; color: #65d7ff; }
-.telemetry-marquee span { display: inline-block; animation: marquee 12s linear infinite; }
+.telemetry-marquee span { display: inline-block; animation: marquee 4s linear 1 forwards; }
 @keyframes marquee { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
 :focus-visible { outline: 3px solid #65d7ff; outline-offset: 3px; }
 .reels-feed:focus-visible { outline-offset: -3px; }

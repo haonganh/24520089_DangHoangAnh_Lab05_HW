@@ -31,7 +31,7 @@ npm.cmd run server
 
 To enable endorsements for the bundled demonstration entries, with the same `MONGODB_URI` configured, run `npm run seed:demo` once. It inserts missing demo reel IDs without resetting existing counts. Use a dedicated development database.
 
-The Vite development server proxies `/api` requests to `http://127.0.0.1:3000`. If the API port is changed, update the proxy accordingly. Production hosting must also route `/api` to the API server on the same origin; `vite preview` does not provide that proxy.
+The Vite development and local preview servers proxy `/api` requests to `http://127.0.0.1:3000` with the current configuration. If the API port is changed, update the proxy accordingly. Production hosting must separately route `/api` to the API server on the same origin.
 
 ## Local verification
 
@@ -59,6 +59,7 @@ For coursework only, regional delta is defined as `verticalRecoilDeg - zoneBasel
 - The slide shows a signature insertion followed by an atomic `$inc`. These are separate writes: an atomic increment and unique index alone do not guarantee consistency if a failure occurs between them. The implementation must address this failure mode and test concurrent retries.
 - The endorsement service uses a MongoDB transaction, so its database must be a replica set or sharded cluster. Set `TEST_MONGODB_REPLICA_URI` to a dedicated test database on such a deployment to run the transaction integration test with `npm test`.
 - The browser first calls `POST /api/v2/identity`, which sets an HttpOnly, SameSite=Strict anonymous cookie, then sends it with `PATCH /api/v2/reels/:id/endorse`. The server hashes the cookie and stores the hash. Success returns `{ "id": "...", "endorsements": 1 }`; invalid IDs, missing identity, missing reels, and duplicates return 400, 401, 404, and 409 respectively. This is a per-browser identifier, not authentication: clearing the cookie or changing devices creates a new identity.
+- Identity initialization is serialized across same-origin tabs with the Web Locks API. Browsers without this API cannot endorse; use a supported browser in a secure context (HTTPS or localhost). Non-browser clients must implement their own coordination.
 - `GET /api/v2/reels/:id` returns the current endorsement count. The button loads it when available, so reloading the page does not reset the displayed count to the static demo value.
 
 ## Current dependency advisory

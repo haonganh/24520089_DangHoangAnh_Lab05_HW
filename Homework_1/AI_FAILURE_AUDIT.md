@@ -1,9 +1,10 @@
 # AI Failure Audit
 
-Audit scope: the Homework 1 source and dependency declarations at commit `e1f30db`. Findings below are open: the diffs are proposed corrections, not changes applied to the application. A failure prompt is quoted only when it is available in this conversation; where the exact generating instruction is unavailable, the relevant user request is identified rather than invented. Suggested diffs still need implementation and regression tests.
+Audit scope: the Homework 1 source and dependency declarations at commit `e1f30db`. The findings and diffs below preserve the original audit; the corrections were subsequently implemented. A failure prompt is quoted only when available in this conversation; otherwise the relevant request is identified rather than invented.
 
 ## 1. Concurrent first endorsements can create two anonymous identities
 
+- **Status:** Mitigated in application code with Web Locks; automated tests simulate competing tabs sharing a lock. A real two-tab browser test is still outstanding. Browsers without Web Locks fail closed with an explanation. Non-browser clients and intentional identity resets remain outside this mitigation.
 - **Severity:** High for the claimed per-browser duplicate guard; this is not protection against intentional identity resets or multiple devices.
 - **Location:** `src/components/EndorseButton.jsx`, `server/app.js` (`POST /api/v2/identity`).
 - **Failure prompt / context:** The user requested anonymous identification: “dùg điinh dang ẩn danh”. The assistant implemented identity initialization inside each endorsement request.
@@ -29,6 +30,7 @@ Also update the misleading server comment and test two actual tabs with a shared
 
 ## 2. Duplicate response can leave a stale endorsement count
 
+- **Status:** Fixed; regression tests cover a delayed stale initial response, refresh success, and refresh failure. The initial request is invalidated when endorsement begins.
 - **Severity:** Medium: the user may see “already endorsed” next to an incorrect count.
 - **Location:** `src/components/EndorseButton.jsx`.
 - **Failure prompt / context:** The user requested the next implementation steps, including task 18's duplicate-conflict state and integration with the backend.
@@ -79,6 +81,7 @@ Regression tests should simulate an initial failed GET, a `409`, a successful re
 
 ## 3. Decorative marquee has no pause or stop control
 
+- **Status:** The decorative animation now runs once for four seconds. Manual testing in a browser with normal and reduced-motion preferences and a complete WCAG audit remain outstanding.
 - **Severity:** Medium accessibility issue; requires a full WCAG audit beyond this finding.
 - **Location:** `src/styles.css`, `.telemetry-marquee span`.
 - **Failure prompt / context:** The user requested a pure CSS marquee and a final WCAG 2.2 AA check. The assistant implemented a 12-second animation that repeats indefinitely.
@@ -98,6 +101,7 @@ Alternatively add an accessible pause/resume control if continuous motion is req
 
 ## 4. Incorrect documentation and prior answer about Vite preview
 
+- **Status:** README corrected; the prior incorrect chat answer cannot be changed retroactively.
 - **Severity:** Low: users are incorrectly told that endorsements cannot work in preview.
 - **Location:** `README.md`, Local verification section; prior assistant answer to “chạy web ở preview thì nhập lệnh j”.
 - **Failure prompt / context:** The user asked for the command to run the website in preview. The assistant claimed that preview did not proxy the API without verifying the running configuration.
@@ -120,5 +124,5 @@ The audit searched application code and direct dependencies for the five named p
 ## Verification and remaining work
 
 - The preview check above was executed against the running local API; no endorsement was submitted during the check.
-- No application fix was applied as part of this audit. Run focused regression tests, full integration tests with a MongoDB replica set, and a manual keyboard/WCAG audit after implementing the proposed corrections.
-- The conflict-count correction includes a generation guard for a delayed initial GET; verify it with a controlled race test.
+- After correction, the full suite passed 21 tests with MongoDB and a replica set configured; the frontend production build passed.
+- The cross-tab lock test uses a simulated lock manager and cookie state, not two real browser tabs. Manual keyboard, reduced-motion, two-tab, and full WCAG checks remain outstanding.
