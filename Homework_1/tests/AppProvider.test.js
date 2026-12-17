@@ -10,6 +10,8 @@ test('theme changes update the document without re-rendering dispatch-only consu
   globalThis.window = dom.window;
   globalThis.document = dom.window.document;
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, json: async () => [] });
   const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
   const root = createRoot(document.getElementById('root'));
   try {
@@ -38,5 +40,6 @@ test('theme changes update the document without re-rendering dispatch-only consu
     delete globalThis.window;
     delete globalThis.document;
     delete globalThis.IS_REACT_ACT_ENVIRONMENT;
+    globalThis.fetch = originalFetch;
   }
 });

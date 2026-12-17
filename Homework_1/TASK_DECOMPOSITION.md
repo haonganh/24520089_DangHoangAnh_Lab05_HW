@@ -56,7 +56,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
    - Synchronize `document.documentElement.dataset.theme` from theme state with a narrowly scoped effect.
    - Acceptance: dispatch-only consumers do not re-render for unrelated state changes.
 
-- [ ] 8. **`refactor(state): add stable reducer actions and initial data loading`**
+- [x] 8. **`refactor(state): add stable reducer actions and initial data loading`**
    - Define explicit actions for reels, filters, pagination, playback, and theme updates.
    - Add loading/error states without duplicating derived state.
    - Acceptance: state transitions are deterministic and reducer tests cover the action contract.

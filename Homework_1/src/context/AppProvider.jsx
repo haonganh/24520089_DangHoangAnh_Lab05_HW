@@ -1,18 +1,8 @@
 import React, { createContext, useContext, useEffect, useReducer } from 'react';
+import { appReducer, initialState } from './appReducer.js';
 
 export const AppStateContext = createContext(null);
 export const AppDispatchContext = createContext(null);
-
-const initialState = { theme: 'dark' };
-
-function appReducer(state, action) {
-  switch (action.type) {
-    case 'SET_THEME':
-      return action.theme === state.theme ? state : { ...state, theme: action.theme };
-    default:
-      return state;
-  }
-}
 
 export function AppProvider({ children }) {
   const [state, dispatch] = useReducer(appReducer, initialState);
@@ -20,6 +10,24 @@ export function AppProvider({ children }) {
   useEffect(() => {
     document.documentElement.dataset.theme = state.theme;
   }, [state.theme]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    dispatch({ type: 'LOAD_START' });
+    fetch('/evidence.json', { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Unable to load evidence');
+        return response.json();
+      })
+      .then(items => {
+        if (!Array.isArray(items)) throw new Error('Invalid evidence data');
+        if (!controller.signal.aborted) dispatch({ type: 'LOAD_SUCCESS', items });
+      })
+      .catch(error => {
+        if (!controller.signal.aborted) dispatch({ type: 'LOAD_ERROR', error: error.message });
+      });
+    return () => controller.abort();
+  }, []);
 
   return (
     <AppStateContext.Provider value={state}>
