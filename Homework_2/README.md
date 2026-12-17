@@ -44,6 +44,8 @@ Without `TEST_MONGODB_URI`, the database integration test is skipped. Tests crea
 
 The assignment slide uses legacy `navigator.modelContext` and `unregisterTool()`. Current WebMCP guidance uses `document.modelContext` and an `AbortSignal` for cleanup ([Chrome WebMCP updates](https://developer.chrome.com/docs/ai/webmcp/updates)). The registry checks for both; legacy registration is refused when cleanup is unavailable. The modern consent adapter is application-provided, not a native browser `requestUserInteraction` API. Legacy implementations without that method still fail closed. Compatibility with a particular browser and its consent interaction must be verified; no live WebMCP browser demo has yet been confirmed. The human chat remains usable without WebMCP.
 
+On 2026-12-17, Edge headless loaded the local page and rendered both reels and the chat; it reported WebMCP unavailable. The automated integration test runs the API, chat commands, all three registered tools with a mocked browser context, denial/approval, and the default-disabled write endpoint. This is not a live browser-agent WebMCP validation. Demo video loads from MDN and may buffer or fail when offline.
+
 ## Two-column contract and demo checklist
 
 | Capability | Contract and verification |
