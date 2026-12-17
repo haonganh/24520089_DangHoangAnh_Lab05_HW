@@ -116,7 +116,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
     - Keep factual/source assumptions separate from UI presentation.
     - Acceptance: the case view renders the required timeline and metadata without fabricated uncited claims.
 
-- [ ] 18. **`feat(integration): connect endorsement UI to the backend contract`**
+- [x] 18. **`feat(integration): connect endorsement UI to the backend contract`**
     - Add loading, success, duplicate-conflict, and failure states for endorsement actions.
     - Prevent duplicate submissions while a request is pending and make retry behavior explicit.
     - Acceptance: the UI correctly represents HTTP `409` without implying that the endorsement count increased.

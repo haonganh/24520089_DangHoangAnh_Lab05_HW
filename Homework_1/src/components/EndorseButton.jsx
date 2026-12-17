@@ -1,9 +1,18 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export function EndorseButton({ reelId, endorsements = 0 }) {
   const [count, setCount] = useState(endorsements);
   const [status, setStatus] = useState('idle');
   const pending = useRef(false);
+  const didEndorse = useRef(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`/api/v2/reels/${encodeURIComponent(reelId)}`, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (data && !controller.signal.aborted && !pending.current && !didEndorse.current) setCount(data.endorsements); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [reelId]);
   async function endorse() {
     if (pending.current || status === 'success' || status === 'duplicate') return;
     pending.current = true;
@@ -15,6 +24,7 @@ export function EndorseButton({ reelId, endorsements = 0 }) {
       if (response.status === 409) { setStatus('duplicate'); return; }
       if (!response.ok) throw new Error('Endorsement failed');
       const data = await response.json();
+      didEndorse.current = true;
       setCount(data.endorsements);
       setStatus('success');
     } catch {

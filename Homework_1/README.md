@@ -59,6 +59,7 @@ For coursework only, regional delta is defined as `verticalRecoilDeg - zoneBasel
 - The slide shows a signature insertion followed by an atomic `$inc`. These are separate writes: an atomic increment and unique index alone do not guarantee consistency if a failure occurs between them. The implementation must address this failure mode and test concurrent retries.
 - The endorsement service uses a MongoDB transaction, so its database must be a replica set or sharded cluster. Set `TEST_MONGODB_REPLICA_URI` to a dedicated test database on such a deployment to run the transaction integration test with `npm test`.
 - The browser first calls `POST /api/v2/identity`, which sets an HttpOnly, SameSite=Strict anonymous cookie, then sends it with `PATCH /api/v2/reels/:id/endorse`. The server hashes the cookie and stores the hash. Success returns `{ "id": "...", "endorsements": 1 }`; invalid IDs, missing identity, missing reels, and duplicates return 400, 401, 404, and 409 respectively. This is a per-browser identifier, not authentication: clearing the cookie or changing devices creates a new identity.
+- `GET /api/v2/reels/:id` returns the current endorsement count. The button loads it when available, so reloading the page does not reset the displayed count to the static demo value.
 
 ## Current dependency advisory
 
