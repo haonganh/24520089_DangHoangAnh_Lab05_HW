@@ -64,3 +64,17 @@ Do not deploy this route until those middleware functions and their authorizatio
 ```
 
 The diff summarizes both API paths; see `src/agent/webmcpRegistry.js` for the precise modern and legacy branches. Tests cover asynchronous rejection and cancellation during legacy registration. A live browser WebMCP check is still pending.
+
+## 5. Observer playback could override the user's Pause choice
+
+- **Failure prompt / context:** Slide 24 requires automatic playback when a reel is visible and an accessible control to toggle playback.
+- **Root cause:** The initial observer called `video.play()` whenever the reel crossed the visibility threshold. After a user paused the video, leaving and re-entering the viewport crossed that threshold again and resumed playback without another user request.
+- **Corrected diff:** Track an explicit user pause and play only when the reel is eligible and the user has not paused it. A native video-controls pause also marks that choice while the reel is eligible. Programmatic pauses outside the viewport and under reduced motion do not mark it.
+
+```diff
+- if (entry.isIntersecting && entry.intersectionRatio >= 0.75 && !motion.matches) video.play().catch(() => {});
++ eligibleRef.current = entry.isIntersecting && entry.intersectionRatio >= 0.75 && !motion.matches;
++ if (eligibleRef.current && !userPausedRef.current) video.play().catch(() => {});
+```
+
+- **Verification:** `tests/ui.test.js` simulates manual and native Pause, scrolling away and back, and explicit resume. All 21 automated tests pass. Browser keyboard and full WCAG checks remain outstanding.

@@ -43,6 +43,39 @@ test('reel observes visibility, guards rejected playback, respects reduced motio
   });
 });
 
+test('manual and native pause remain in force after the reel leaves and re-enters view', async () => {
+  await withUi(async ({ dom, vite, root }) => {
+    let callback, plays = 0, paused = true;
+    window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+    globalThis.IntersectionObserver = class {
+      constructor(cb) { callback = cb; }
+      observe() {}
+      disconnect() {}
+    };
+    const { ReelCard } = await vite.ssrLoadModule('/src/components/ReelCard.jsx');
+    const reel = { title: 'Demo', videoUrl: '/demo.mp4', telemetry: { fps: 60, verticalRecoilDeg: 14, syncOffsetMs: 0 } };
+    await act(async () => root.render(React.createElement(ReelCard, { reel, rootRef: { current: document.getElementById('root') } })));
+    const video = document.querySelector('video');
+    Object.defineProperty(video, 'paused', { get: () => paused });
+    video.play = () => { plays++; paused = false; video.dispatchEvent(new dom.window.Event('play')); return Promise.resolve(); };
+    video.pause = () => { paused = true; video.dispatchEvent(new dom.window.Event('pause')); };
+    const visible = { isIntersecting: true, intersectionRatio: 0.9 };
+    const hidden = { isIntersecting: false, intersectionRatio: 0 };
+    await act(async () => callback([visible]));
+    assert.equal(plays, 1);
+    await act(async () => document.querySelector('button').click());
+    await act(async () => callback([hidden]));
+    await act(async () => callback([visible]));
+    assert.equal(plays, 1);
+    await act(async () => document.querySelector('button').click());
+    assert.equal(plays, 2);
+    await act(async () => video.pause());
+    await act(async () => callback([hidden]));
+    await act(async () => callback([visible]));
+    assert.equal(plays, 2);
+  });
+});
+
 test('chat has bounded labeled input and selected controls pass automated axe checks', async () => {
   await withUi(async ({ dom, vite, root }) => {
     const { ChatPanel } = await vite.ssrLoadModule('/src/components/ChatPanel.jsx');
