@@ -63,7 +63,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
 
 ### Phase 3 — Reels feed and playback
 
-- [x] 9. **`feat(feed): render vertical 100dvh scroll-snap reels feed`**
+- [ ] 9. **`feat(feed): render vertical 100dvh scroll-snap reels feed`**
    - Build the feed and reel card layout with one viewport-height item per snap position.
    - Use stable `item._id` keys and semantic HTML.
    - Acceptance: the feed scrolls vertically with CSS scroll snapping and remains usable on narrow screens.

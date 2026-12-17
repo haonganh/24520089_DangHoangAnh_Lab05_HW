@@ -33,10 +33,10 @@ export function ReelsFeed() {
   if (!evidenceList.length) return <div className="empty"><span className="eyebrow">EVIDENCE ARCHIVE</span><h2>No clips yet</h2><p>Verified evidence clips will appear here when available.</p></div>;
 
   return (
-    <div className="reels-feed" aria-label="Evidence reels" ref={feedRef}>
+    <div className="reels-feed" role="region" aria-label="Evidence reels" tabIndex={0} ref={feedRef}>
       {evidenceList.map(item => (
         <article className="reel" key={item._id}>
-          {item.videoUrl && <video data-reel-id={item._id} src={item.videoUrl} playsInline loop muted preload="metadata" aria-label={item.title} />}
+          {item.videoUrl && <video data-reel-id={item._id} src={item.videoUrl} controls playsInline loop muted preload="metadata" aria-label={item.title || 'Evidence video'} />}
           <div className="reel-info"><span className="eyebrow">{item.stage}</span><h2>{item.title}</h2><p>{item.description}</p></div>
         </article>
       ))}
