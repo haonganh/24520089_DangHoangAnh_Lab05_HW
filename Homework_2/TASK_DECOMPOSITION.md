@@ -1,0 +1,39 @@
+# Homework 2 Task Decomposition
+
+## Goal
+
+Build an independent, dual-interface evidence and chat copilot with the three typed WebMCP tools, explicit consent for mutations, a usable human interface, and machine-readable discovery. Use the Homework 2 overview and slide 31 as the primary contract; slides 24–25 inform the shared reels and API foundation where applicable.
+
+## Working agreement
+
+- Keep each change focused, test it, commit it atomically, then push before starting the next task.
+- Mark tasks complete only after their acceptance criteria are verified. Record any missing real case data as a limitation, not as invented evidence.
+- Keep file names from the slides where relevant, including `src/agent/webmcpRegistry.js`, `src/components/ReelCard.jsx`, `src/styles/Reels.css`, `models/EvidenceReel.js`, `routes/reels.js`, and `public/llms.txt`.
+- The slides describe the older `navigator.modelContext` / `unregisterTool()` shape. Current browser implementations may expose `document.modelContext` and abort-based cleanup instead; detect the available API, document the version, and do not pretend an unsupported consent method exists.
+
+## Tasks and atomic commits
+
+- [ ] 1. **`chore: establish homework 2 baseline`** — Initialize an independently runnable React frontend and Express/Mongoose backend, scripts, and configuration. Verify install, build, and startup.
+- [ ] 2. **`feat(data): add sourced case data and explicit demo telemetry`** — Add a sourced timeline and clearly labeled synthetic clips/metrics; never present placeholders as verified POV footage. Define stable IDs and contracts.
+- [ ] 3. **`feat(api): add evidence reel model and atomic endorse route`** — Implement the slide 25 schema, timestamps/index, validation, asynchronous error handling, and atomic `$inc` with tests.
+- [ ] 4. **`feat(api): expose evidence and telemetry read endpoints`** — Implement paginated reel listing, telemetry and timeline reads, input validation, and read rate limiting (100 requests/minute). Test invalid IDs and limits.
+- [ ] 5. **`feat(feed): implement accessible scroll-snap reel playback`** — Implement `ReelCard.jsx` and `Reels.css`, 100dvh scroll snapping, guarded `play()`, 0.75 observer threshold, cleanup, explicit keyboard controls, reduced motion, and stable layout.
+- [ ] 6. **`feat(chat): add accessible evidence and chat interface`** — Implement the human-facing chat and evidence views, loading/empty/error states, text-only rendering for untrusted input, and keyboard support.
+- [ ] 7. **`feat(agent): add typed read-only WebMCP tools`** — Implement `queryEvidenceTelemetry` and `compareBanTimeline` with strict schemas, validated inputs, read-only annotations, abortable calls, and tests.
+- [ ] 8. **`feat(agent): add consent-gated appeal drafting tool`** — Implement `draftCommunityAppeal` with strict validation; require explicit user consent before staging any mutation, fail closed on denial, absence, cancellation, or unsupported consent API, and test all branches.
+- [ ] 9. **`feat(agent): add lifecycle-safe WebMCP registry`** — Register exactly three tools in an effect, support the available API with feature detection, clean up using the supported mechanism, and keep the human interface usable when WebMCP is unavailable. Test mount/unmount and duplicate registration.
+- [ ] 10. **`feat(discovery): publish agent policy and crawler directives`** — Add accurate `public/llms.txt` and `public/robots.txt`, public-safe endpoints, rate and consent policies. Never claim that crawler directives enforce access control.
+- [ ] 11. **`test: cover prompt injection and consent boundaries`** — Verify untrusted chat and tool parameters cannot bypass validation, approval, authorization, or cause silent writes; include malformed and adversarial inputs.
+- [ ] 12. **`test: add full integration and demo coverage`** — Test API, tools, read-only guarantees, no-mutation paths, lifecycle, feed playback, and the end-to-end human/agent flow; record browser/API availability and remaining demo limitations.
+- [ ] 13. **`docs: document setup, architecture, API and demo`** — Provide exact commands, environment settings, endpoint examples, data provenance, API-version compatibility, consent behavior, and demo steps.
+- [ ] 14. **`test(a11y): verify WCAG 2.2 AA and performance`** — Run automated and manual keyboard, focus, media, contrast, motion, zoom, responsive and Lighthouse checks. Record results and limitations; do not equate a Lighthouse score with conformance.
+- [ ] 15. **`docs: audit AI failures and prepare delivery`** — Add `AI_FAILURE_AUDIT.md` for observed failures with root cause, actual prompt/context, corrected diff and test evidence. Deliver the working repository, dual-interface demo and two-column contract reference.
+
+## Definition of done
+
+- All three tools have verified schemas and behavior; read-only tools perform no mutation.
+- No state-changing agent action executes without explicit, current user approval.
+- Browser API absence or consent failure never results in a silent write.
+- Lifecycle cleanup, bounded inputs, cancellation, rate limiting, and untrusted chat handling are tested.
+- Real case facts are sourced and demo footage/metrics are explicitly identified as synthetic.
+- Reels, keyboard behavior, accessibility, performance, repository setup and demo instructions are independently verifiable.
