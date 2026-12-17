@@ -21,7 +21,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
    - Set up the minimum project structure and scripts needed to install, run, and build the application.
    - Acceptance: the project can install, run, and build from a clean checkout.
 
-- [ ] 2. **`docs: record homework 1 contract and local verification commands`**
+- [x] 2. **`docs: record homework 1 contract and local verification commands`**
    - Document routes, API assumptions, required environment variables, and manual verification steps.
    - Acceptance: another developer can start the project and understand how to verify it.
 
