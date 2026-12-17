@@ -48,6 +48,7 @@ reelsRouter.get('/api/v2/reels/:id/telemetry', (req, res) => {
 reelsRouter.get('/api/v2/timeline', (_req, res) => res.json({ events: caseData.events, hasVerifiedVideoComparison: false }));
 
 reelsRouter.patch('/api/v2/reels/:id/endorse', async (req, res) => {
+  if (process.env.ENABLE_UNSAFE_DEMO_WRITES !== 'true') return res.status(503).json({ error: 'Demo writes are disabled' });
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ error: 'Invalid reel ID' });
   const updated = await EvidenceReel.findByIdAndUpdate(req.params.id, { $inc: { endorsements: 1 } }, { new: true, runValidators: true });
   if (!updated) return res.status(404).json({ error: 'Reel not found' });
