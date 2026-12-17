@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { JSDOM } from 'jsdom';
+import { createServer } from 'vite';
+import axe from 'axe-core';
+
+async function withUi(check) {
+  const dom = new JSDOM('<!doctype html><html lang="en"><head><title>Test</title></head><body><main><div id="root"></div></main></body></html>', { url: 'http://localhost', runScripts: 'outside-only' });
+  globalThis.window = dom.window; globalThis.document = dom.window.document; globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  const vite = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  const root = createRoot(document.getElementById('root'));
+  try { await check({ dom, vite, root }); }
+  finally { await act(async () => root.unmount()); await vite.close(); dom.window.close(); delete globalThis.window; delete globalThis.document; delete globalThis.IntersectionObserver; delete globalThis.IS_REACT_ACT_ENVIRONMENT; }
+}
+
+test('reel observes visibility, guards rejected playback, respects reduced motion and disconnects', async () => {
+  await withUi(async ({ dom, vite, root }) => {
+    let callback, options, disconnected = false, plays = 0, pauses = 0, reduced = false;
+    window.matchMedia = () => ({ matches: reduced });
+    globalThis.IntersectionObserver = class {
+      constructor(cb, config) { callback = cb; options = config; }
+      observe() {}
+      disconnect() { disconnected = true; }
+    };
+    dom.window.HTMLMediaElement.prototype.play = function () { plays++; return Promise.reject(new Error('blocked')); };
+    dom.window.HTMLMediaElement.prototype.pause = function () { pauses++; };
+    const { ReelCard } = await vite.ssrLoadModule('/src/components/ReelCard.jsx');
+    const reel = { title: 'Demo', videoUrl: '/demo.mp4', telemetry: { fps: 60, verticalRecoilDeg: 14, syncOffsetMs: 0 } };
+    await act(async () => root.render(React.createElement(ReelCard, { reel, rootRef: { current: document.getElementById('root') } })));
+    assert.equal(options.threshold, 0.75);
+    await act(async () => callback([{ isIntersecting: true }]));
+    assert.equal(plays, 1);
+    reduced = true;
+    await act(async () => callback([{ isIntersecting: true }]));
+    assert.ok(pauses > 0);
+    await act(async () => root.unmount());
+    assert.equal(disconnected, true);
+  });
+});
+
+test('chat has bounded labeled input and selected controls pass automated axe checks', async () => {
+  await withUi(async ({ dom, vite, root }) => {
+    const { ChatPanel } = await vite.ssrLoadModule('/src/components/ChatPanel.jsx');
+    await act(async () => root.render(React.createElement(ChatPanel)));
+    const textarea = document.querySelector('textarea');
+    assert.ok(textarea && document.querySelector('label[for="chat-input"]'));
+    assert.equal(textarea.maxLength, 1000);
+    dom.window.eval(axe.source);
+    const result = await dom.window.axe.run(dom.window.document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }, rules: { 'color-contrast': { enabled: false } } });
+    assert.equal(result.violations.length, 0, result.violations.map(item => item.id).join(', '));
+  });
+});
