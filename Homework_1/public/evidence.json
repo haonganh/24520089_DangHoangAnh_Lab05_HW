@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "_id": "665000000000000000000001",
+    "title": "Demo reel — Himass filter",
+    "description": "Illustrative video and synthetic telemetry; not actual match evidence or player footage.",
+    "videoUrl": "https://developer.mozilla.org/shared-assets/videos/flower.mp4",
+    "playerTags": ["Himass"],
+    "stage": "Demo — group",
+    "zone": "ASIA",
+    "telemetry": { "fps": 60, "verticalRecoilDeg": 14.2, "syncOffsetMs": 0 }
+  },
+  {
+    "_id": "665000000000000000000002",
+    "title": "Demo reel — TanVuu filter",
+    "description": "Illustrative video and synthetic telemetry; not actual match evidence or player footage.",
+    "videoUrl": "https://developer.mozilla.org/shared-assets/videos/flower.mp4",
+    "playerTags": ["TanVuu"],
+    "stage": "Demo — final",
+    "zone": "EUROPE",
+    "telemetry": { "fps": 56, "verticalRecoilDeg": 13.7, "syncOffsetMs": 8 }
+  }
+]

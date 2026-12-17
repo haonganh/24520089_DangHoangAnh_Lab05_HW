@@ -1,6 +1,6 @@
 # Homework 1: Telemetry Reels
 
-This project is a work in progress for the Homework 1 telemetry reels platform. It uses React 19 and Vite for the frontend, and Express 5 and Mongoose 8 for the backend. The frontend includes filters, a reels feed, a derived evidence index, a telemetry HUD and a sourced case timeline. No verified clips or per-frame telemetry are bundled, so the feed currently shows an empty state.
+This project is a work in progress for the Homework 1 telemetry reels platform. It uses React 19 and Vite for the frontend, and Express 5 and Mongoose 8 for the backend. The frontend includes filters, a reels feed, a derived evidence index, a telemetry HUD and a sourced case timeline. Demo entries use an illustrative MDN video and synthetic telemetry; they are not footage or measurements from the case.
 
 ## Requirements and setup
 
@@ -29,6 +29,8 @@ $env:MONGODB_URI = 'mongodb://127.0.0.1:27017/homework1?replicaSet=rs0'
 npm.cmd run server
 ```
 
+To enable endorsements for the bundled demonstration entries, with the same `MONGODB_URI` configured, run `npm run seed:demo` once. It inserts missing demo reel IDs without resetting existing counts. Use a dedicated development database.
+
 The Vite development server proxies `/api` requests to `http://127.0.0.1:3000`. If the API port is changed, update the proxy accordingly. Production hosting must also route `/api` to the API server on the same origin; `vite preview` does not provide that proxy.
 
 ## Local verification
@@ -38,13 +40,13 @@ npm run build
 npm run preview
 ```
 
-Open the preview URL printed by Vite and confirm that the case timeline, filters and empty evidence state are visible. Start the server separately and confirm it prints its listening port. Run `npm test` for unit and component tests. The MongoDB model integration test is skipped unless `TEST_MONGODB_URI` points to a dedicated test database; transaction and route tests require `TEST_MONGODB_REPLICA_URI` on a replica set. These tests create and remove their own test records and initialize indexes. No full browser end-to-end or WCAG audit has been completed yet.
+Open the preview URL printed by Vite and confirm that the case timeline, filters and labeled demo reels are visible. Start the server separately and confirm it prints its listening port. Run `npm test` for unit and component tests. The MongoDB model integration test is skipped unless `TEST_MONGODB_URI` points to a dedicated test database; transaction and route tests require `TEST_MONGODB_REPLICA_URI` on a replica set. These tests create and remove their own test records and initialize indexes. No full browser end-to-end or WCAG audit has been completed yet.
 
 The test suite includes an axe-core check of selected rendered components in a simulated DOM. It does not test color contrast, the complete application, media accessibility, or keyboard operation, and does not establish WCAG conformance; a browser-based automated and manual audit is still required.
 
 ## Evidence data
 
-The frontend loads `public/evidence.json`, currently an empty array. A future verified clip entry needs a stable MongoDB ObjectId string `_id`, `title`, `description`, `videoUrl`, `playerTags` (an array containing `Himass` and/or `TanVuu`), `stage`, and an optional `telemetry` object containing numeric `fps`, `verticalRecoilDeg`, and `syncOffsetMs`. The reel must also exist in MongoDB with that `_id` for endorsements to work. Only add videos and measurements that can be verified and used with permission. No automatic import or synchronization between the file and MongoDB is implemented.
+The frontend loads `public/evidence.json`, which contains explicitly labeled demonstration entries. They reference the sample flower video used in [MDN's video example](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video); it is not a handcam, match recording, or verified 60 fps footage. Its displayed telemetry and player tags are synthetic. A future verified clip entry needs a stable MongoDB ObjectId string `_id`, `title`, `description`, `videoUrl`, `playerTags` (an array containing `Himass` and/or `TanVuu`), `stage`, and an optional `telemetry` object containing numeric `fps`, `verticalRecoilDeg`, and `syncOffsetMs`. The reel must also exist in MongoDB with that `_id` for endorsements to work. Only add real videos and measurements that can be verified and used with permission. No automatic import or synchronization between the file and MongoDB is implemented.
 
 Application state and dispatch are provided through separate contexts. Filtered lists and pagination are calculated in memory; the evidence request is canceled when the provider unmounts. Video playback is driven by intersection visibility and can be blocked by browser autoplay policy.
 

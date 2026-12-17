@@ -37,6 +37,7 @@ export function ReelsFeed() {
   if (error) return <p role="alert">Could not load evidence: {error}</p>;
   return (
     <>
+    <p className="demo-notice">Demo media and synthetic telemetry — not actual case evidence.</p>
     <div className="filters" aria-label="Evidence filters">
       <label>Player <select value={filterTag} onChange={event => dispatch({ type: 'SET_FILTER_TAG', tag: event.target.value })}><option value="">All players</option><option>Himass</option><option>TanVuu</option></select></label>
       <label>Stage <select value={filterStage} onChange={event => dispatch({ type: 'SET_FILTER_STAGE', stage: event.target.value })}><option value="">All stages</option>{stages.map(stage => <option key={stage}>{stage}</option>)}</select></label>
