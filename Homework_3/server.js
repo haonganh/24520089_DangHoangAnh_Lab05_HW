@@ -3,9 +3,13 @@ import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import Pusher from 'pusher';
-import { pathToFileURL } from 'node:url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ChatMessage, VALID_ROOMS } from './models/ChatMessage.js';
 import { verifyFirebaseToken } from './middleware/verifyFirebaseToken.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export function createPusherClient() {
   const { PUSHER_APP_ID, PUSHER_KEY, PUSHER_SECRET, PUSHER_CLUSTER } = process.env;
@@ -160,6 +164,17 @@ export function createApp({
 
   app.post('/api/rooms/:roomId/messages', authMiddleware, handleCreateMessage);
   app.post('/api/chat', authMiddleware, handleCreateMessage);
+
+  // Serve built Vite SPA in production when dist/ exists
+  const distDir = path.join(__dirname, 'dist');
+  const distIndex = path.join(distDir, 'index.html');
+  if (fs.existsSync(distIndex)) {
+    app.use(express.static(distDir));
+    app.get('/{*splat}', (req, res, next) => {
+      if (req.path.startsWith('/api')) return next();
+      return res.sendFile(distIndex);
+    });
+  }
 
   return app;
 }
