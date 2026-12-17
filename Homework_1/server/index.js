@@ -1,7 +1,12 @@
-import express from 'express';
+import mongoose from 'mongoose';
+import app from './app.js';
+import AppealSignature from '../models/AppealSignature.js';
 
-const app = express();
 const port = process.env.PORT || 3000;
+const uri = process.env.MONGODB_URI;
 
-app.use(express.json());
+if (!uri) throw new Error('MONGODB_URI is required');
+await mongoose.connect(uri);
+await AppealSignature.init();
+
 app.listen(port, () => console.log(`API listening on port ${port}`));

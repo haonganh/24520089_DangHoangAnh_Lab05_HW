@@ -37,7 +37,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
    - Ensure the counter changes only after a newly inserted signature is accepted.
    - Acceptance: repeated requests cannot increase the counter more than once per `(reelId, voterHash)` pair.
 
-- [ ] 5. **`feat(api): add idempotent reel signature endpoint`**
+- [x] 5. **`feat(api): add idempotent reel signature endpoint`**
    - Implement `PATCH /api/v2/reels/:id/endorse`.
    - Insert the signature, apply the atomic counter increment, and return a clear success response.
    - Translate duplicate-key error `11000` to HTTP `409 Conflict` with zero counter increment.
