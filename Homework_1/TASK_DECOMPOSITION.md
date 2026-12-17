@@ -32,7 +32,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
    - Add the compound unique index `{ reelId: 1, voterHash: 1 }`.
    - Acceptance: valid documents persist and duplicate signatures are rejected with MongoDB error `11000`.
 
-- [ ] 4. **`feat(api): implement atomic endorsement counter update`**
+- [x] 4. **`feat(api): implement atomic endorsement counter update`**
    - Implement the endorsement update using an atomic `$inc` operation.
    - Ensure the counter changes only after a newly inserted signature is accepted.
    - Acceptance: repeated requests cannot increase the counter more than once per `(reelId, voterHash)` pair.

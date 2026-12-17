@@ -36,6 +36,7 @@ Open the preview URL printed by Vite and confirm that the page shows the Telemet
 - The overview slide specifies `PATCH /api/v2/reels/:id/endorse`; slide 30 instead shows `POST /api/v2/reels/:id/signatures`. This conflict needs clarification before choosing a final public contract. Neither route is implemented yet.
 - The planned `AppealSignature` model has a unique compound index on `{ reelId, voterHash }`. A duplicate signature should return HTTP `409` without incrementing the endorsement count.
 - The slide shows a signature insertion followed by an atomic `$inc`. These are separate writes: an atomic increment and unique index alone do not guarantee consistency if a failure occurs between them. The implementation must address this failure mode and test concurrent retries.
+- The endorsement service uses a MongoDB transaction, so its database must be a replica set or sharded cluster. Set `TEST_MONGODB_REPLICA_URI` to a dedicated test database on such a deployment to run the transaction integration test with `npm test`.
 - The slide illustrates a voter hash derived from IP and user ID. The identity source and exact request/response format are not yet specified; they must be settled when implementing the API. Do not treat a client-provided hash as an authenticated identity without validation.
 
 ## Current dependency advisory
