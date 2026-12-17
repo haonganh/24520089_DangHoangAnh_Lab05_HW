@@ -16,11 +16,10 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
 
 ### Phase 0 — Baseline and project setup
 
-- [ ] 1. **`chore: establish homework 1 application baseline`**
-   - Inspect the existing application and preserve working Lab 5 functionality.
-   - Confirm the runtime, scripts, environment variables, and current test/build commands.
-   - Add only the minimum Homework 1 folder structure and shared configuration required by the existing stack.
-   - Acceptance: the existing project can install, run, and build from a clean checkout.
+- [x] 1. **`chore: establish homework 1 application baseline`**
+   - Initialize a new application based on the slides: React 19 for the frontend and Express 5 with Mongoose 8 for the backend.
+   - Set up the minimum project structure and scripts needed to install, run, and build the application.
+   - Acceptance: the project can install, run, and build from a clean checkout.
 
 - [ ] 2. **`docs: record homework 1 contract and local verification commands`**
    - Document routes, API assumptions, required environment variables, and manual verification steps.
