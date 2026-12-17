@@ -24,6 +24,16 @@ const ROOMS = [
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
 
+async function parseJsonSafely(response) {
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      `Backend API is unreachable or returned non-JSON (${response.status}). Make sure Express server is running.`
+    );
+  }
+  return response.json();
+}
+
 export default function App() {
   const [state, dispatch] = useReducer(chatReducer, initialChatState);
   const [draftMessage, setDraftMessage] = useState('');
@@ -48,10 +58,11 @@ export default function App() {
 
     fetch(`${API_BASE}/api/rooms/${state.activeRoom}/messages`)
       .then(async (res) => {
+        const data = await parseJsonSafely(res);
         if (!res.ok) {
-          throw new Error(`Failed to fetch messages (${res.status})`);
+          throw new Error(data?.error || `Failed to fetch messages (${res.status})`);
         }
-        return res.json();
+        return data;
       })
       .then((data) => {
         if (!cancelled) {
@@ -141,7 +152,7 @@ export default function App() {
         }),
       });
 
-      const data = await response.json();
+      const data = await parseJsonSafely(response);
       if (!response.ok) {
         throw new Error(data?.error || `Request rejected (${response.status})`);
       }
