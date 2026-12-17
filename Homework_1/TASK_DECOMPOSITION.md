@@ -50,7 +50,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
 
 ### Phase 2 — Application state architecture
 
-- [ ] 7. **`refactor(state): split app state and dispatch contexts`**
+- [x] 7. **`refactor(state): split app state and dispatch contexts`**
    - Separate read-only state from dispatch using `AppStateContext` and `AppDispatchContext`.
    - Keep the reducer as the single source of state transitions.
    - Synchronize `document.documentElement.dataset.theme` from theme state with a narrowly scoped effect.
