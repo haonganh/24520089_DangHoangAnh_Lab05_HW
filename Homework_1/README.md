@@ -29,7 +29,7 @@ npm run build
 npm run preview
 ```
 
-Open the preview URL printed by Vite and confirm that the page shows the Telemetry Reels heading. Start the server separately and confirm it prints its listening port. There are currently no application API endpoints, test scripts, or automated accessibility checks to run. Future tasks will add and document them.
+Open the preview URL printed by Vite and confirm that the page shows the Telemetry Reels heading. Start the server separately and confirm it prints its listening port. Run `npm test` for model tests. The MongoDB integration test is skipped unless `TEST_MONGODB_URI` points to a dedicated test database; it creates and deletes test records and initializes the model's unique index. There are currently no application API endpoints or automated accessibility checks to run. Future tasks will add and document them.
 
 ## Planned API contract and assumptions
 
