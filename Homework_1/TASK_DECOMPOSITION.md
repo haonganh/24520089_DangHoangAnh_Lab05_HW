@@ -27,7 +27,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
 
 ### Phase 1 — Backend contract
 
-- [ ] 3. **`feat(api): add AppealSignature mongoose model and compound uniqueness`**
+- [x] 3. **`feat(api): add AppealSignature mongoose model and compound uniqueness`**
    - Create `models/AppealSignature.js` with `reelId` and `voterHash`.
    - Add the compound unique index `{ reelId: 1, voterHash: 1 }`.
    - Acceptance: valid documents persist and duplicate signatures are rejected with MongoDB error `11000`.
