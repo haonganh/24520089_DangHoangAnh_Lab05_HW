@@ -1,0 +1,32 @@
+# AI Failure Audit — Homework 2
+
+## 1. Slide and current WebMCP lifecycle/consent contract differ
+
+- **Failure prompt / context:** The user requested implementation matching slide 31, which shows `navigator.modelContext`, `unregisterTool()` and `client.requestUserInteraction(...)`.
+- **Root cause:** WebMCP is evolving. Current Chrome documentation uses `document.modelContext` and an abort signal for cleanup; the current registration callback may not supply the slide's consent method. Assuming these interfaces are identical would either break registration or bypass the required consent gate.
+- **Current correction:** `src/agent/webmcpRegistry.js` feature-detects modern and legacy APIs and uses their respective cleanup mechanisms; `appealTool.js` fails closed if the required consent method or explicit approval is absent. Read-only functions remain available when registration succeeds. See [Chrome's API updates](https://developer.chrome.com/docs/ai/webmcp/updates).
+- **Corrected diff (conceptual):**
+
+```diff
+- navigator.modelContext.registerTool(tool);
+- return () => navigator.modelContext.unregisterTool(tool.name);
++ const controller = new AbortController();
++ document.modelContext.registerTool(tool, { signal: controller.signal });
++ return () => controller.abort();
+```
+
+This diff represents the modern path only; the implementation also handles the legacy path. Unit tests use mocks. A live browser/agent validation of registration and consent remains outstanding; no claim of full compatibility is made.
+
+## 2. Slide 25 write route lacks server-side authorization
+
+- **Failure prompt / context:** The user provided slide 25's atomic `$inc` route alongside Homework 2's human-consent requirement.
+- **Root cause:** The example PATCH route performs a database mutation directly and does not establish authenticated user identity or prove a user approved that particular mutation. Tool-side consent cannot secure a public HTTP route against direct calls.
+- **Current status:** The route is disabled by default and can be explicitly enabled for a local demo with `ENABLE_UNSAFE_DEMO_WRITES=true`. It remains unauthenticated, non-idempotent, and unsuitable for public deployment. No agent tool calls it. **The default-off switch is not a complete security fix.**
+- **Corrected diff (proposed direction, not implemented):** Require application-specific server-verified authorization and a one-use, action-bound approval token before enabling the route. The authorization design and user identity mechanism are not specified by the assignment; placeholders must not be treated as a working security implementation.
+
+```diff
+- reelsRouter.patch('/api/v2/reels/:id/endorse', async (req, res) => {
++ reelsRouter.patch('/api/v2/reels/:id/endorse', requireAuthenticatedUser, requireVerifiedSingleUseApproval, async (req, res) => {
+```
+
+Do not deploy this route until those middleware functions and their authorization, expiry, replay, and concurrency tests exist.
