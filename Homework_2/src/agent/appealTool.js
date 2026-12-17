@@ -11,7 +11,7 @@ const schema = {
 function validate(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).length !== 2 || !Object.keys(input).every(key => ['reelId', 'verifiedData'].includes(key)) || typeof input.reelId !== 'string' || !/^[0-9a-fA-F]{24}$/.test(input.reelId)) throw new Error('Invalid appeal input.');
   const data = input.verifiedData;
-  if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).length !== 1 || typeof data.summary !== 'string' || !data.summary.trim() || data.summary.length > 1000) throw new Error('Invalid evidence summary.');
+  if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).length !== 1 || !Object.hasOwn(data, 'summary') || typeof data.summary !== 'string' || !data.summary.trim() || data.summary.length > 1000) throw new Error('Invalid evidence summary.');
   return { reelId: input.reelId.toLowerCase(), summary: data.summary.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim() };
 }
 
