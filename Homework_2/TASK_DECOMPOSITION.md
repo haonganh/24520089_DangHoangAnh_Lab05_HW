@@ -14,7 +14,7 @@ Build an independent, dual-interface evidence and chat copilot with the three ty
 ## Tasks and atomic commits
 
 - [x] 1. **`chore: establish homework 2 baseline`** — Initialize an independently runnable React frontend and Express/Mongoose backend, scripts, and configuration. Verify install, build, and startup.
-- [ ] 2. **`feat(data): add sourced case data and explicit demo telemetry`** — Add a sourced timeline and clearly labeled synthetic clips/metrics; never present placeholders as verified POV footage. Define stable IDs and contracts.
+- [x] 2. **`feat(data): add sourced case data and explicit demo telemetry`** — Add a sourced timeline and clearly labeled synthetic clips/metrics; never present placeholders as verified POV footage. Define stable IDs and contracts.
 - [ ] 3. **`feat(api): add evidence reel model and atomic endorse route`** — Implement the slide 25 schema, timestamps/index, validation, asynchronous error handling, and atomic `$inc` with tests.
 - [ ] 4. **`feat(api): expose evidence and telemetry read endpoints`** — Implement paginated reel listing, telemetry and timeline reads, input validation, and read rate limiting (100 requests/minute). Test invalid IDs and limits.
 - [ ] 5. **`feat(feed): implement accessible scroll-snap reel playback`** — Implement `ReelCard.jsx` and `Reels.css`, 100dvh scroll snapping, guarded `play()`, 0.75 observer threshold, cleanup, explicit keyboard controls, reduced motion, and stable layout.
