@@ -1,6 +1,6 @@
 # Homework 1: Telemetry Reels
 
-This project is the starting point for the Homework 1 telemetry reels platform. It uses React 19 and Vite for the frontend, and Express 5 and Mongoose 8 for the backend. The current frontend only displays a heading; the anonymous endorsement API is available separately.
+This project is a work in progress for the Homework 1 telemetry reels platform. It uses React 19 and Vite for the frontend, and Express 5 and Mongoose 8 for the backend. The frontend includes filters, a reels feed, a derived evidence index, a telemetry HUD and a sourced case timeline. No verified clips or per-frame telemetry are bundled, so the feed currently shows an empty state.
 
 ## Requirements and setup
 
@@ -22,6 +22,15 @@ npm run server
 
 Set `MONGODB_URI` to your MongoDB replica set connection string before starting the server. It defaults to port `3000`; set `PORT` to change it. Set `NODE_ENV=production` to mark identity cookies Secure (HTTPS required). On Windows PowerShell, use `npm.cmd` in place of `npm` if script execution policy blocks `npm.ps1`.
 
+For example, in PowerShell:
+
+```powershell
+$env:MONGODB_URI = 'mongodb://127.0.0.1:27017/homework1?replicaSet=rs0'
+npm.cmd run server
+```
+
+The Vite development server proxies `/api` requests to `http://127.0.0.1:3000`. If the API port is changed, update the proxy accordingly. Production hosting must also route `/api` to the API server on the same origin; `vite preview` does not provide that proxy.
+
 ## Local verification
 
 ```sh
@@ -29,7 +38,13 @@ npm run build
 npm run preview
 ```
 
-Open the preview URL printed by Vite and confirm that the page shows the Telemetry Reels heading. Start the server separately and confirm it prints its listening port. Run `npm test` for model tests. The MongoDB integration test is skipped unless `TEST_MONGODB_URI` points to a dedicated test database; it creates and deletes test records and initializes the model's unique index. There are currently no automated accessibility checks to run.
+Open the preview URL printed by Vite and confirm that the case timeline, filters and empty evidence state are visible. Start the server separately and confirm it prints its listening port. Run `npm test` for unit and component tests. The MongoDB model integration test is skipped unless `TEST_MONGODB_URI` points to a dedicated test database; transaction and route tests require `TEST_MONGODB_REPLICA_URI` on a replica set. These tests create and remove their own test records and initialize indexes. No full browser end-to-end or WCAG audit has been completed yet.
+
+## Evidence data
+
+The frontend loads `public/evidence.json`, currently an empty array. A future verified clip entry needs a stable MongoDB ObjectId string `_id`, `title`, `description`, `videoUrl`, `playerTags` (an array containing `Himass` and/or `TanVuu`), `stage`, and an optional `telemetry` object containing numeric `fps`, `verticalRecoilDeg`, and `syncOffsetMs`. The reel must also exist in MongoDB with that `_id` for endorsements to work. Only add videos and measurements that can be verified and used with permission. No automatic import or synchronization between the file and MongoDB is implemented.
+
+Application state and dispatch are provided through separate contexts. Filtered lists and pagination are calculated in memory; the evidence request is canceled when the provider unmounts. Video playback is driven by intersection visibility and can be blocked by browser autoplay policy.
 
 ## Planned API contract and assumptions
 
