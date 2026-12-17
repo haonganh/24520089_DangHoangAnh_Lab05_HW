@@ -40,6 +40,8 @@ npm run preview
 
 Open the preview URL printed by Vite and confirm that the case timeline, filters and empty evidence state are visible. Start the server separately and confirm it prints its listening port. Run `npm test` for unit and component tests. The MongoDB model integration test is skipped unless `TEST_MONGODB_URI` points to a dedicated test database; transaction and route tests require `TEST_MONGODB_REPLICA_URI` on a replica set. These tests create and remove their own test records and initialize indexes. No full browser end-to-end or WCAG audit has been completed yet.
 
+The test suite includes an axe-core check of selected rendered components in a simulated DOM. It does not test color contrast, the complete application, media accessibility, or keyboard operation, and does not establish WCAG conformance; a browser-based automated and manual audit is still required.
+
 ## Evidence data
 
 The frontend loads `public/evidence.json`, currently an empty array. A future verified clip entry needs a stable MongoDB ObjectId string `_id`, `title`, `description`, `videoUrl`, `playerTags` (an array containing `Himass` and/or `TanVuu`), `stage`, and an optional `telemetry` object containing numeric `fps`, `verticalRecoilDeg`, and `syncOffsetMs`. The reel must also exist in MongoDB with that `_id` for endorsements to work. Only add videos and measurements that can be verified and used with permission. No automatic import or synchronization between the file and MongoDB is implemented.
