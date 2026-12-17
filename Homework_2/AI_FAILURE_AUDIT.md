@@ -30,3 +30,16 @@ This diff represents the modern path only; the implementation also handles the l
 ```
 
 Do not deploy this route until those middleware functions and their authorization, expiry, replay, and concurrency tests exist.
+
+## 3. Observer activated playback below the specified visibility threshold
+
+- **Failure prompt / context:** The user provided slide 24, which specifies a 0.75 IntersectionObserver threshold for reel playback.
+- **Root cause:** The initial implementation configured `threshold: 0.75` but checked only `entry.isIntersecting`. The initial observer callback can report a partially visible element as intersecting even when less than 75% is visible.
+- **Corrected diff:**
+
+```diff
+- if (entry.isIntersecting && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
++ if (entry.isIntersecting && entry.intersectionRatio >= 0.75 && !motion.matches) {
+```
+
+- **Verification:** `tests/ui.test.js` checks that 0.4 does not play and 0.75 attempts playback, handles rejected promises, and disconnects on unmount. This is a simulated DOM test, not a full browser playback audit.
