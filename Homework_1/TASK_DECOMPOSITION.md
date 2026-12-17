@@ -105,7 +105,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
     - Reset or clamp the page through explicit user/reducer actions when the filter changes.
     - Acceptance: no derived-state synchronization effect exists; pagination produces correct slices.
 
-- [ ] 16. **`test(evidence): cover filtering, pagination, and stable keys`**
+- [x] 16. **`test(evidence): cover filtering, pagination, and stable keys`**
     - Test empty states, page boundaries, filter changes, and stable `_id` rendering.
     - Acceptance: tests demonstrate zero-effect derived computation and no unstable array-index keys.
 

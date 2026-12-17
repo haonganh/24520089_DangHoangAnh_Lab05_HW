@@ -26,5 +26,10 @@ test('grid renders the filtered page, clamps the page and handles empty results'
     assert.doesNotMatch(page, /Clip 1/);
     assert.match(await render({ ...state, currentPage: 99 }), /Page 3 of 3/);
     assert.match(await render({ ...state, filterTag: 'TanVuu' }), /No matching evidence/);
+    await render({ ...state, currentPage: 1 });
+    const clipZero = [...document.querySelectorAll('.evidence-card')].find(card => card.textContent.includes('Clip 0'));
+    await render({ ...state, currentPage: 1, evidenceList: [items[1], items[0], ...items.slice(2)] });
+    const movedClipZero = [...document.querySelectorAll('.evidence-card')].find(card => card.textContent.includes('Clip 0'));
+    assert.equal(movedClipZero, clipZero);
   } finally { await act(async () => root.unmount()); await vite.close(); dom.window.close(); delete globalThis.window; delete globalThis.document; delete globalThis.IS_REACT_ACT_ENVIRONMENT; }
 });
