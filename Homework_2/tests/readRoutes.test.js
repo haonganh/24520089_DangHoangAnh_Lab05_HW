@@ -7,6 +7,8 @@ test('read routes validate input, label demos, and enforce the per-IP limit', as
   await new Promise(resolve => server.once('listening', resolve));
   try {
     const base = `http://127.0.0.1:${server.address().port}/api/v2`;
+    assert.equal((await fetch(`${base}/reels/anything/endorse`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: '{' })).status, 400);
+    assert.equal((await fetch(`${base}/reels/anything/endorse`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ data: 'x'.repeat(33000) }) })).status, 413);
     const page = await (await fetch(`${base}/reels?page=1&pageSize=1`)).json();
     assert.equal(page.total, 2);
     assert.equal(page.items[0].isDemo, true);

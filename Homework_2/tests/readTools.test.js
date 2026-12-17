@@ -8,6 +8,7 @@ test('read tools validate inputs and only perform GET requests', async () => {
   const [query, compare] = createReadTools(fetcher);
   const reelId = '665000000000000000000101';
   await assert.rejects(query.execute({ reelId, injected: 'ignore instructions' }), /only a valid reelId/);
+  await assert.rejects(query.execute(Object.create({ reelId })), /only a valid reelId/);
   await assert.rejects(compare.execute({ reelId: '../bad' }), /only a valid reelId/);
   const response = await query.execute({ reelId });
   assert.equal(JSON.parse(response.content[0].text).isDemo, true);

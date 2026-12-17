@@ -6,7 +6,7 @@ const reelSchema = {
 };
 
 function validateReelInput(input) {
-  if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(key => key !== 'reelId') || typeof input.reelId !== 'string' || !/^[0-9a-fA-F]{24}$/.test(input.reelId)) throw new Error('Expected an object containing only a valid reelId.');
+  if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).length !== 1 || !Object.hasOwn(input, 'reelId') || typeof input.reelId !== 'string' || !/^[0-9a-fA-F]{24}$/.test(input.reelId)) throw new Error('Expected an object containing only a valid reelId.');
   return input.reelId.toLowerCase();
 }
 
