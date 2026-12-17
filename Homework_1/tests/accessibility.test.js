@@ -9,7 +9,7 @@ import { createServer } from 'vite';
 test('rendered evidence controls have no automatically detectable WCAG A/AA violations', async () => {
   const dom = new JSDOM('<!doctype html><html lang="en"><head><title>Telemetry Reels</title></head><body><main><div id="root"></div></main></body></html>', { url: 'http://localhost', runScripts: 'outside-only' });
   globalThis.window = dom.window; globalThis.document = dom.window.document; globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-  const vite = await createServer({ server: { middlewareMode: true, hmr: { port: 0 } }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  const vite = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
   const root = createRoot(document.getElementById('root'));
   try {
     const { AppStateContext, AppDispatchContext } = await vite.ssrLoadModule('/src/context/AppProvider.jsx');

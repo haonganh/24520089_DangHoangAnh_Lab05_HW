@@ -10,7 +10,7 @@ test('grid renders the filtered page, clamps the page and handles empty results'
   const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'http://localhost' });
   globalThis.window = dom.window; globalThis.document = dom.window.document; globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const root = createRoot(document.getElementById('root'));
-  const vite = await createServer({ root: realpathSync(process.cwd()), server: { middlewareMode: true, hmr: { port: 0 } }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  const vite = await createServer({ root: realpathSync(process.cwd()), server: { middlewareMode: true, ws: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
   try {
     const { AppStateContext, AppDispatchContext } = await vite.ssrLoadModule('/src/context/AppProvider.jsx');
     const { EvidenceGrid } = await vite.ssrLoadModule('/src/components/EvidenceGrid.jsx');

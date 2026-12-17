@@ -19,7 +19,7 @@ test('observer switches playback and cleans up even when play is rejected', asyn
   const played = [], paused = [];
   dom.window.HTMLMediaElement.prototype.play = function () { played.push(this.dataset.reelId); return Promise.reject(new Error('autoplay blocked')); };
   dom.window.HTMLMediaElement.prototype.pause = function () { paused.push(this.dataset.reelId); };
-  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  const vite = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
   const root = createRoot(document.getElementById('root'));
   try {
     const { AppStateContext, AppDispatchContext } = await vite.ssrLoadModule('/src/context/AppProvider.jsx');

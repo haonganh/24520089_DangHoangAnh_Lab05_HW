@@ -10,7 +10,7 @@ test('duplicate endorsement reports conflict without increasing the count', asyn
   globalThis.window = dom.window; globalThis.document = dom.window.document; globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async url => url.endsWith('/identity') ? { ok: true } : { ok: false, status: 409 };
-  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  const vite = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
   const root = createRoot(document.getElementById('root'));
   try {
     const { EndorseButton } = await vite.ssrLoadModule('/src/components/EndorseButton.jsx');
