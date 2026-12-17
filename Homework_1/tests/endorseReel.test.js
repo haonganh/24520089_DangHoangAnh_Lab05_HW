@@ -25,3 +25,28 @@ test('transaction increments once, rejects duplicates, and rolls back missing re
     await mongoose.disconnect();
   }
 });
+
+test('concurrent retries count one signature per voter', { skip: !process.env.TEST_MONGODB_REPLICA_URI }, async () => {
+  const reelId = new mongoose.Types.ObjectId();
+  try {
+    await mongoose.connect(process.env.TEST_MONGODB_REPLICA_URI);
+    await Promise.all([AppealSignature.init(), EvidenceReel.init()]);
+    await EvidenceReel.create({ _id: reelId });
+    const results = await Promise.allSettled(
+      Array.from({ length: 8 }, () => endorseReel(reelId, 'same-voter')),
+    );
+    assert.equal(results.filter(result => result.status === 'fulfilled').length, 1);
+    assert.ok(results.filter(result => result.status === 'rejected').every(result => result.reason.code === 11000));
+    assert.equal((await EvidenceReel.findById(reelId)).endorsements, 1);
+    assert.equal(await AppealSignature.countDocuments({ reelId }), 1);
+    await Promise.all(['voter-a', 'voter-b'].map(voter => endorseReel(reelId, voter)));
+    assert.equal((await EvidenceReel.findById(reelId)).endorsements, 3);
+    assert.equal(await AppealSignature.countDocuments({ reelId }), 3);
+  } finally {
+    if (mongoose.connection.readyState === 1) {
+      await AppealSignature.deleteMany({ reelId });
+      await EvidenceReel.deleteOne({ _id: reelId });
+    }
+    await mongoose.disconnect();
+  }
+});

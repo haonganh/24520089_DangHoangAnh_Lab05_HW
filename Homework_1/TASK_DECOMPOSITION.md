@@ -44,7 +44,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
    - Add request validation and safe error responses.
    - Acceptance: success, invalid input, missing reel, and duplicate endorsement paths are covered by tests.
 
-- [ ] 6. **`test(api): verify endorsement concurrency and idempotency`**
+- [x] 6. **`test(api): verify endorsement concurrency and idempotency`**
    - Add integration tests for duplicate requests, concurrent requests, and failure behavior.
    - Acceptance: the counter is mathematically idempotent under retries and concurrent duplicate submissions.
 
