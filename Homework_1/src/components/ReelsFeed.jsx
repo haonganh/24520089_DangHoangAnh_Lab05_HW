@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { useAppDispatch, useAppState } from '../context/AppProvider.jsx';
 import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx';
 import { filterEvidence } from './evidence.js';
+import { EndorseButton } from './EndorseButton.jsx';
 
 export function ReelsFeed() {
   const { evidenceList, loading, error, filterTag, filterStage } = useAppState();
@@ -47,6 +48,7 @@ export function ReelsFeed() {
           {item.videoUrl && <video data-reel-id={item._id} src={item.videoUrl} controls playsInline loop muted preload="metadata" aria-label={item.title || 'Evidence video'} />}
           <RecoilTelemetryHud telemetry={item.telemetry} />
           <div className="reel-info"><span className="eyebrow">{item.stage}</span><h2>{item.title}</h2><p>{item.description}</p></div>
+          <EndorseButton reelId={item._id} endorsements={item.endorsements} />
         </article>
       ))}
     </div>

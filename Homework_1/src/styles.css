@@ -23,6 +23,8 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .reel video { width: 100%; height: 100%; object-fit: contain; }
 .reel-info { position: absolute; inset: auto 0 0; padding: 4rem clamp(1rem, 5vw, 4rem) 2rem; background: linear-gradient(transparent, #080e19); }
 .reel-info { pointer-events: none; }
+.endorsement { position: absolute; bottom: 6rem; right: 1rem; max-width: 13rem; padding: .5rem; border-radius: .4rem; background: #091222ed; }
+.endorsement p { margin: .3rem 0 0; }
 .telemetry-hud { position: absolute; top: 1rem; right: 1rem; max-width: min(18rem, 65%); padding: .8rem; border: 1px solid #65d7ff; border-radius: .5rem; background: #091222ed; color: #e8edf8; pointer-events: none; font-size: .8rem; }
 .telemetry-hud strong { color: #65d7ff; font-size: .7rem; letter-spacing: .1em; }
 .telemetry-hud dl { margin: .5rem 0; }
