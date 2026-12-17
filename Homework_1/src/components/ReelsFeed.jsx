@@ -46,7 +46,7 @@ export function ReelsFeed() {
       {filtered.map(item => (
         <article className="reel" key={item._id}>
           {item.videoUrl && <video data-reel-id={item._id} src={item.videoUrl} controls playsInline loop muted preload="metadata" aria-label={item.title || 'Evidence video'} />}
-          <RecoilTelemetryHud telemetry={item.telemetry} />
+          <RecoilTelemetryHud telemetry={item.telemetry} zone={item.zone} />
           <div className="reel-info"><span className="eyebrow">{item.stage}</span><h2>{item.title}</h2><p>{item.description}</p></div>
           <EndorseButton reelId={item._id} endorsements={item.endorsements} />
         </article>

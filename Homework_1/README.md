@@ -48,6 +48,8 @@ The frontend loads `public/evidence.json`, currently an empty array. A future ve
 
 Application state and dispatch are provided through separate contexts. Filtered lists and pagination are calculated in memory; the evidence request is canceled when the provider unmounts. Video playback is driven by intersection visibility and can be blocked by browser autoplay policy.
 
+For coursework only, regional delta is defined as `verticalRecoilDeg - zoneBaseline`, rounded to two decimal places. The assumed baselines are ASIA 14°, EUROPE 13.5°, and AMERICA 14.5°. These numbers and the formula are illustrative assumptions, not real PUBG measurements. Unknown zones or missing telemetry display “Unavailable”.
+
 ## Planned API contract and assumptions
 
 - The overview slide specifies `PATCH /api/v2/reels/:id/endorse`; slide 30 instead shows `POST /api/v2/reels/:id/signatures`. The implementation follows the overview's PATCH route; the POST signature route is not implemented.

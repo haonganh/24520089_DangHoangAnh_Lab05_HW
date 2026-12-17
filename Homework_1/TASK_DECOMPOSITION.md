@@ -86,7 +86,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
     - Use pure CSS keyframe marquee behavior for the recoil readout.
     - Acceptance: the HUD is readable, does not block essential controls, and exposes the three required metrics.
 
-- [ ] 13. **`feat(telemetry): add derived status badges and regional variance`**
+- [x] 13. **`feat(telemetry): add derived status badges and regional variance`**
     - Derive NOMINAL, MARGINAL, and DESYNC statuses from the FPS thresholds in the specification.
     - Derive regional variance with `useMemo` from telemetry and tournament zone data.
     - Acceptance: status thresholds are deterministic and covered by unit tests.
