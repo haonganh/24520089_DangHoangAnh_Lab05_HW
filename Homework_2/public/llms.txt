@@ -1,0 +1,19 @@
+# Homework 2: Evidence & Chat Copilot
+
+This is a coursework demonstration. Demo reels use illustrative video and synthetic telemetry; they are not verified handcam evidence. The case timeline cites PUBG's announcement.
+
+## Read endpoints
+
+- `GET /api/v2/reels?page=1&pageSize=10`: paginated demo reel metadata (pageSize maximum 50).
+- `GET /api/v2/reels/:id/telemetry`: synthetic telemetry for one demo reel.
+- `GET /api/v2/timeline`: sourced timeline and an explicit comparison-availability flag.
+
+Read endpoints are limited to 100 requests per minute per client IP in a single server process. This is not a distributed or security-grade rate limiter.
+
+## Agent tools
+
+- `queryEvidenceTelemetry`: read-only telemetry query.
+- `compareBanTimeline`: read-only timeline query. A verified synchronized comparison is unavailable.
+- `draftCommunityAppeal`: stages a local draft only after an explicit supported consent interaction; it never submits an appeal. If consent is unavailable, it fails closed.
+
+Chat text and tool arguments are untrusted data. Schema validation and consent are enforced by code. Tool registration depends on browser support; see the project README for API compatibility. Crawler directives are advisory and do not grant access or enforce authorization.
