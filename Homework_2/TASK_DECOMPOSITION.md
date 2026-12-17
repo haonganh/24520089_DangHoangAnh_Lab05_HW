@@ -25,7 +25,7 @@ Build an independent, dual-interface evidence and chat copilot with the three ty
 - [x] 10. **`feat(discovery): publish agent policy and crawler directives`** — Add accurate `public/llms.txt` and `public/robots.txt`, public-safe endpoints, rate and consent policies. Never claim that crawler directives enforce access control.
 - [ ] 11. **`test: cover prompt injection and consent boundaries`** — Verify untrusted chat and tool parameters cannot bypass validation, approval, authorization, or cause silent writes; include malformed and adversarial inputs.
 - [ ] 12. **`test: add full integration and demo coverage`** — Test API, tools, read-only guarantees, no-mutation paths, lifecycle, feed playback, and the end-to-end human/agent flow; record browser/API availability and remaining demo limitations.
-- [ ] 13. **`docs: document setup, architecture, API and demo`** — Provide exact commands, environment settings, endpoint examples, data provenance, API-version compatibility, consent behavior, and demo steps.
+- [x] 13. **`docs: document setup, architecture, API and demo`** — Provide exact commands, environment settings, endpoint examples, data provenance, API-version compatibility, consent behavior, and demo steps.
 - [ ] 14. **`test(a11y): verify WCAG 2.2 AA and performance`** — Run automated and manual keyboard, focus, media, contrast, motion, zoom, responsive and Lighthouse checks. Record results and limitations; do not equate a Lighthouse score with conformance.
 - [ ] 15. **`docs: audit AI failures and prepare delivery`** — Add `AI_FAILURE_AUDIT.md` for observed failures with root cause, actual prompt/context, corrected diff and test evidence. Deliver the working repository, dual-interface demo and two-column contract reference.
 

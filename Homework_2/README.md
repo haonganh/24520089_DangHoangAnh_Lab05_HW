@@ -1,6 +1,6 @@
 # Homework 2: Agentic WebMCP Evidence & Chat Copilot
 
-This is a coursework prototype with a human-facing reels/notes interface and three browser-agent tools. The timeline cites PUBG; the videos, player tags and telemetry are explicitly synthetic demonstrations, not real handcam proof. The notes UI is local text storage in React state, not an AI chatbot or an LLM connection.
+This is a coursework prototype with a human-facing reels/chat interface and three browser-agent tools. The timeline cites PUBG; the videos, player tags and telemetry are explicitly synthetic demonstrations, not real handcam proof. The chat interprets only `/telemetry <reelId>` and `/timeline <reelId>` as read-only commands; it is rule-based and has no LLM connection. Other text is displayed locally as untrusted text, never executed as instructions.
 
 ## Local setup
 
@@ -19,7 +19,7 @@ In a second terminal:
 npm.cmd run dev -- --port 5174
 ```
 
-Open the URL Vite prints. The development proxy forwards `/api` to backend port `3001`; change `vite.config.js` if the backend `PORT` is changed. Seed inserts missing demo records without resetting existing counts. Use a dedicated development database. The server reads `MONGODB_URI` and optional `PORT` (default `3001`).
+Open the URL Vite prints. The development proxy forwards `/api` to backend port `3001`; change `vite.config.js` if the backend `PORT` is changed. Seed inserts missing demo records without resetting existing counts. Use a dedicated development database. The server reads `MONGODB_URI`, optional `PORT` (default `3001`), and optional `HOST` (default `127.0.0.1`).
 
 ```powershell
 $env:TEST_MONGODB_URI = 'mongodb://127.0.0.1:27017/homework2_test'
@@ -42,7 +42,18 @@ Without `TEST_MONGODB_URI`, the database integration test is skipped. Tests crea
 
 `src/agent/webmcpRegistry.js` registers `queryEvidenceTelemetry` and `compareBanTimeline` as read-only and `draftCommunityAppeal` as mutating. Each tool validates input at runtime. Read tools make GET requests only; comparison honestly reports missing real log/POV timestamps. Draft staging is local React state, never submission. It calls `client.requestUserInteraction(...)` and requires an explicit `true` result. On the modern API, when the browser does not provide that method, the registry supplies an application-owned adapter that presents a modal with the reel and untrusted summary; only the user's Approve button returns `true`. Denial, Escape, abort, cleanup, or a concurrent request blocks staging.
 
-The assignment slide uses legacy `navigator.modelContext` and `unregisterTool()`. Current WebMCP guidance uses `document.modelContext` and an `AbortSignal` for cleanup ([Chrome WebMCP updates](https://developer.chrome.com/docs/ai/webmcp/updates)). The registry checks for both; legacy registration is refused when cleanup is unavailable. The modern consent adapter is application-provided, not a native browser `requestUserInteraction` API. Legacy implementations without that method still fail closed. Compatibility with a particular browser and its consent interaction must be verified; no live WebMCP browser demo has yet been confirmed. The human notes UI remains usable without WebMCP.
+The assignment slide uses legacy `navigator.modelContext` and `unregisterTool()`. Current WebMCP guidance uses `document.modelContext` and an `AbortSignal` for cleanup ([Chrome WebMCP updates](https://developer.chrome.com/docs/ai/webmcp/updates)). The registry checks for both; legacy registration is refused when cleanup is unavailable. The modern consent adapter is application-provided, not a native browser `requestUserInteraction` API. Legacy implementations without that method still fail closed. Compatibility with a particular browser and its consent interaction must be verified; no live WebMCP browser demo has yet been confirmed. The human chat remains usable without WebMCP.
+
+## Two-column contract and demo checklist
+
+| Capability | Contract and verification |
+| --- | --- |
+| Human interface | The page displays labeled demo reels and a local command-based chat. Unsupported WebMCP is reported without disabling this interface. |
+| Agent read tools | `queryEvidenceTelemetry` and `compareBanTimeline` validate a reel ID, call GET endpoints, and report synthetic or unavailable data accurately. |
+| Agent write tool | `draftCommunityAppeal` validates a bounded summary, displays it as untrusted text for consent, and stages a local draft only after approval; it never sends or submits. |
+| Lifecycle and discovery | Modern registration uses an abort signal; legacy registration requires `unregisterTool`. `/llms.txt` and `/robots.txt` describe discovery, not security controls. |
+
+To demonstrate, start both servers, open the frontend, navigate the reel controls by keyboard, and enter `/telemetry 665000000000000000000101` in chat. In a browser with compatible WebMCP support and an agent inspector, inspect the three registered tools; query the same reel ID, then try drafting once with Decline and once with Approve. Confirm only approval shows the staged local draft. Browser availability and the agent inspector still need to be verified in the target environment.
 
 ## Accessibility and performance
 
