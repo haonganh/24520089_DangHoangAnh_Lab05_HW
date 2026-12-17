@@ -98,7 +98,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
     - Cancel or ignore stale requests with `AbortController` when evidence loading is asynchronous.
     - Acceptance: changing a filter never displays stale results from a previous request.
 
-- [ ] 15. **`feat(evidence): implement pure derived in-memory pagination`**
+- [x] 15. **`feat(evidence): implement pure derived in-memory pagination`**
     - Implement the derived pagination in `src/components/EvidenceGrid.jsx`.
     - Compute `filtered` and `paginated` values with `useMemo` from source evidence, filter, page, and page size.
     - Do not synchronize filtered data into local state with a secondary `useEffect`.
