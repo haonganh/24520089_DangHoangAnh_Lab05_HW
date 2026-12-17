@@ -12,7 +12,7 @@ test('theme changes update the document without re-rendering dispatch-only consu
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => ({ ok: true, json: async () => [] });
-  const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
   const root = createRoot(document.getElementById('root'));
   try {
     const { AppProvider, useAppState, useAppDispatch } = await vite.ssrLoadModule('/src/context/AppProvider.jsx');

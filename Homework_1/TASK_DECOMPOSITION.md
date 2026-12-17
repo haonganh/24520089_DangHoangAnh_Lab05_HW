@@ -68,7 +68,7 @@ Build the `#JusticeForHimassTanVuu` telemetry reels platform described in the Ho
    - Use stable `item._id` keys and semantic HTML.
    - Acceptance: the feed scrolls vertically with CSS scroll snapping and remains usable on narrow screens.
 
-- [ ] 10. **`feat(feed): add guarded IntersectionObserver video playback`**
+- [x] 10. **`feat(feed): add guarded IntersectionObserver video playback`**
     - Play the active video when it intersects the viewport and pause non-active videos.
     - Guard autoplay/play promise failures with `video.play().catch(...)`.
     - Clean up observers and media listeners on unmount.
