@@ -6,4 +6,6 @@
 .reel-caption { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; padding: 1rem; }
 .reel-caption h3, .reel-caption p { margin: .3rem 0; }
 @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+.ticker { overflow: hidden; white-space: nowrap; }
+.ticker-track { display: inline-block; animation: marquee 4s linear 1 forwards; }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; transform: none; } }

@@ -17,8 +17,9 @@ async function withUi(check) {
 
 test('reel observes visibility, guards rejected playback, respects reduced motion and disconnects', async () => {
   await withUi(async ({ dom, vite, root }) => {
-    let callback, options, disconnected = false, plays = 0, pauses = 0, reduced = false;
-    window.matchMedia = () => ({ matches: reduced });
+    let callback, options, disconnected = false, plays = 0, pauses = 0;
+    const motion = { matches: false };
+    window.matchMedia = () => motion;
     globalThis.IntersectionObserver = class {
       constructor(cb, config) { callback = cb; options = config; }
       observe() {}
@@ -30,10 +31,12 @@ test('reel observes visibility, guards rejected playback, respects reduced motio
     const reel = { title: 'Demo', videoUrl: '/demo.mp4', telemetry: { fps: 60, verticalRecoilDeg: 14, syncOffsetMs: 0 } };
     await act(async () => root.render(React.createElement(ReelCard, { reel, rootRef: { current: document.getElementById('root') } })));
     assert.equal(options.threshold, 0.75);
-    await act(async () => callback([{ isIntersecting: true }]));
+    await act(async () => callback([{ isIntersecting: true, intersectionRatio: 0.4 }]));
+    assert.equal(plays, 0);
+    await act(async () => callback([{ isIntersecting: true, intersectionRatio: 0.75 }]));
     assert.equal(plays, 1);
-    reduced = true;
-    await act(async () => callback([{ isIntersecting: true }]));
+    motion.matches = true;
+    await act(async () => callback([{ isIntersecting: true, intersectionRatio: 1 }]));
     assert.ok(pauses > 0);
     await act(async () => root.unmount());
     assert.equal(disconnected, true);
