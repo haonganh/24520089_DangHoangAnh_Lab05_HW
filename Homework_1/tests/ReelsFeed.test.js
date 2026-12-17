@@ -25,7 +25,10 @@ test('observer switches playback and cleans up even when play is rejected', asyn
     const { AppStateContext, AppDispatchContext } = await vite.ssrLoadModule('/src/context/AppProvider.jsx');
     const { ReelsFeed } = await vite.ssrLoadModule('/src/components/ReelsFeed.jsx');
     const state = { loading: false, error: null, evidenceList: [{ _id: 'a', videoUrl: '/a.mp4' }, { _id: 'b', videoUrl: '/b.mp4' }] };
+    await act(async () => root.render(React.createElement(AppStateContext.Provider, { value: { ...state, loading: true } }, React.createElement(AppDispatchContext.Provider, { value: () => {} }, React.createElement(ReelsFeed)))));
+    assert.equal(document.querySelector('.feed-placeholder').getAttribute('role'), 'status');
     await act(async () => root.render(React.createElement(AppStateContext.Provider, { value: state }, React.createElement(AppDispatchContext.Provider, { value: () => {} }, React.createElement(ReelsFeed)))));
+    assert.equal(document.querySelector('[aria-label="Evidence reels"]').getAttribute('tabindex'), '0');
     const [a, b] = document.querySelectorAll('video');
     await act(async () => callback([{ target: a, isIntersecting: true, intersectionRatio: 1 }]));
     await act(async () => callback([{ target: a, isIntersecting: false, intersectionRatio: 0 }, { target: b, isIntersecting: true, intersectionRatio: 1 }]));

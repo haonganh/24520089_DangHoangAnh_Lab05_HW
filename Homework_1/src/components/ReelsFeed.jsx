@@ -33,7 +33,11 @@ export function ReelsFeed() {
       dispatch({ type: 'SET_ACTIVE_REEL', id: null });
     };
   }, [filtered, loading, error, dispatch]);
-  if (loading) return <p role="status">Loading evidence…</p>;
+  if (loading) return <>
+    <p className="demo-notice">Demo media and synthetic telemetry — not actual case evidence.</p>
+    <div className="filters" aria-hidden="true"><span className="filter-placeholder" /></div>
+    <div className="feed-placeholder" role="status">Loading evidence…</div>
+  </>;
   if (error) return <p role="alert">Could not load evidence: {error}</p>;
   return (
     <>
@@ -46,10 +50,10 @@ export function ReelsFeed() {
     <div className="reels-feed" role="region" aria-label="Evidence reels" tabIndex={0} ref={feedRef}>
       {filtered.map(item => (
         <article className="reel" key={item._id}>
-          {item.videoUrl && <video data-reel-id={item._id} src={item.videoUrl} controls playsInline loop muted preload="metadata" aria-label={item.title || 'Evidence video'} />}
+          <div className="reel-media">{item.videoUrl && <video data-reel-id={item._id} src={item.videoUrl} controls playsInline loop muted preload="none" aria-label={item.title || 'Evidence video'} />}
           <RecoilTelemetryHud telemetry={item.telemetry} zone={item.zone} />
-          <div className="reel-info"><span className="eyebrow">{item.stage}</span><h2>{item.title}</h2><p>{item.description}</p></div>
-          <EndorseButton reelId={item._id} endorsements={item.endorsements} />
+          </div>
+          <div className="reel-details"><div className="reel-info"><span className="eyebrow">{item.stage}</span><h2>{item.title}</h2><p>{item.description}</p></div><EndorseButton reelId={item._id} endorsements={item.endorsements} /></div>
         </article>
       ))}
     </div>
