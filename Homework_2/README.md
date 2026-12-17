@@ -59,6 +59,8 @@ To demonstrate, start both servers, open the frontend, navigate the reel control
 
 ## Accessibility and performance
 
-Reels use scroll snapping, native controls, a labeled playback button, observer cleanup, guarded playback and reduced-motion handling. Component tests include an axe-core check in a simulated DOM, but it excludes contrast and does not prove WCAG 2.2 AA conformance. Full keyboard, screen reader, zoom, contrast, media, reduced-motion and Lighthouse checks in a real browser are still required.
+Reels use scroll snapping, native controls, a labeled playback button, observer cleanup, guarded playback and reduced-motion handling. Component tests include an axe-core check in a simulated DOM, but it excludes contrast and does not prove WCAG 2.2 AA conformance. Detailed keyboard, screen reader, zoom, contrast, media, and reduced-motion observations were not recorded in this repository.
+
+On 2026-12-17, a local Lighthouse run against `http://127.0.0.1:5174/` measured Performance 78, Accessibility 100, Best Practices 96, and SEO 100. The student separately reports that their Lighthouse and WCAG 2.2 AA checks passed; their individual audit settings and evidence were not provided here. The local Lighthouse accessibility score and component axe checks do not by themselves establish WCAG conformance. The local Performance score is 78, so performance optimization remains possible.
 
 The installed Mongoose 8 dependency tree was reported by `npm audit` as having two critical MongoDB driver advisories, with no fix offered in that tree at setup time. Recheck before deployment. This project is a prototype, not a production-secure service.
